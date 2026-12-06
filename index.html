@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyoti, pick up the call 🥺</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1ee;--card:#fffaf8;--rose:#ff5d8f;--deep:#b8325f;--peach:#ffc9b5;--ink:#4a2433;}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:60px}
+h1,h2,.hand{font-family:'Baloo 2','Comic Sans MS',cursive}
+section{max-width:620px;margin:0 auto;padding:44px 20px}
+h2{font-size:1.7rem;text-align:center;color:var(--deep);margin-bottom:6px;line-height:1.2}
+.sub{text-align:center;margin-bottom:22px;opacity:.8}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+section,footer{position:relative;z-index:1}
+
+/* hero */
+.hero{text-align:center;padding-top:64px}
+.ring{font-size:4.5rem;display:inline-block;animation:ring 1s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-18deg)}20%,40%{transform:rotate(18deg)}}
+h1{font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.1;color:var(--rose);margin:10px 0 14px;font-weight:800}
+.missed{display:inline-block;background:var(--card);border:2px dashed var(--rose);border-radius:14px;padding:6px 16px;font-weight:700;color:var(--deep);transform:rotate(-2deg)}
+.scroll{display:block;margin-top:26px;font-weight:700;color:var(--deep);animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* notice */
+.notice{background:var(--card);border:3px double var(--deep);border-radius:6px;padding:22px 20px;font-family:'Courier New',monospace;font-size:.95rem;box-shadow:6px 6px 0 var(--peach)}
+.notice h3{text-align:center;font-family:'Baloo 2',cursive;font-size:1.25rem;color:var(--deep);border-bottom:2px solid var(--deep);padding-bottom:8px;margin-bottom:12px}
+.notice p{margin:6px 0}
+.stamp{display:inline-block;border:3px solid #d12a4f;color:#d12a4f;font-weight:800;padding:2px 10px;transform:rotate(-8deg);margin-top:8px;border-radius:6px}
+
+/* flip cards */
+.cards{display:grid;gap:14px}
+.flip{perspective:800px;height:104px;cursor:pointer;border:0;background:none;font:inherit;color:inherit;width:100%}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 18px;border-radius:18px;font-weight:700}
+.front{background:linear-gradient(135deg,var(--rose),#ff8fab);color:#fff;font-family:'Baloo 2',cursive;font-size:1.15rem}
+.back{background:var(--card);border:2px solid var(--rose);transform:rotateY(180deg)}
+
+/* polaroids */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+.pol{background:#fff;padding:8px 8px 10px;box-shadow:0 6px 16px rgba(120,40,70,.2);transition:transform .25s}
+.pol:nth-child(1){transform:rotate(-4deg)}.pol:nth-child(2){transform:rotate(3deg)}
+.pol:nth-child(3){transform:rotate(2.5deg)}.pol:nth-child(4){transform:rotate(-3deg)}
+.pol:hover{transform:rotate(0) scale(1.04);z-index:2}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pol p{font-family:'Baloo 2',cursive;font-size:.9rem;line-height:1.25;text-align:center;margin-top:8px;color:var(--deep)}
+
+/* sorry */
+.sorry{background:var(--card);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 8px 24px rgba(184,50,95,.15)}
+.sorry p{font-size:1.1rem;font-weight:600}
+
+/* question */
+.ask{text-align:center;min-height:360px}
+.ask .btns{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:26px;min-height:120px}
+button.yes{font:800 1.9rem 'Baloo 2',cursive;padding:16px 42px;border:0;border-radius:60px;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 8px 0 var(--deep);animation:pulse 1.4s infinite}
+button.yes:active{transform:translateY(5px);box-shadow:0 3px 0 var(--deep)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+button.no{font:600 .72rem 'Quicksand',sans-serif;padding:5px 10px;border:1px solid #bbb;border-radius:20px;background:#eee;color:#777;cursor:pointer;transition:left .15s,top .15s;z-index:20}
+.taunt{margin-top:14px;min-height:1.6em;font-weight:700;color:var(--deep)}
+
+/* finale */
+#finale{position:fixed;inset:0;z-index:50;background:rgba(255,241,238,.97);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#finale.show{display:flex}
+#finale img{width:min(260px,70vw);border-radius:50%;aspect-ratio:1;object-fit:cover;border:6px solid var(--rose);box-shadow:0 10px 30px rgba(255,93,143,.4);animation:pulse 1.6s infinite}
+#finale h2{font-size:2.2rem}
+.act{display:inline-block;text-decoration:none;font:700 1.1rem 'Baloo 2',cursive;padding:12px 26px;border-radius:40px;margin:4px;color:#fff;background:var(--deep)}
+.act.wa{background:#25a65b}
+.conf{position:fixed;top:-30px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+footer{text-align:center;font-size:.9rem;opacity:.7;padding:20px}
+@media (prefers-reduced-motion:reduce){.ring,.scroll,button.yes,#finale img{animation:none}.hearts{display:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<section class="hero">
+  <div class="ring">📞</div>
+  <h1>Jyoti, please pick the call 🥺</h1>
+  <span class="missed">okkasarina call lift chei 😭</span>
+  <span class="scroll">scroll down, it’s important ↓</span>
+</section>
+
+<section>
+  <div class="notice">
+    <h3>⚖️ OFFICIAL NOTICE ⚖️</h3>
+    <p><b>Case:</b> Me vs. Jyoti’s Anger</p>
+    <p><b>Accused:</b> Me (obviously)</p>
+    <p><b>Plea:</b> Guilty, your honour 🙏</p>
+    <p><b>Punishment:</b> situps, chocolates and whatever you want.</p>
+    <span class="stamp">GUILTY</span>
+  </div>
+</section>
+
+<section>
+  <h2>My promises 🤞</h2>
+  <p class="sub">Tap each card</p>
+  <div class="cards">
+    <button class="flip"><div class="in"><div class="face front">Promise 1 👀</div><div class="face back">I will not make you hurt.</div></div></button>
+    <button class="flip"><div class="in"><div class="face front">Promise 2 🍟</div><div class="face back">I will buy lots lots of sweets to my chubby cheeku. (Okay, maybe half.)</div></div></button>
+    <button class="flip"><div class="in"><div class="face front">Promise 3 📱</div><div class="face back">I will watch all reels and complete the daily quota with you.</div></div></button>
+    <button class="flip"><div class="in"><div class="face front">Promise 4 🫶</div><div class="face back">I will make sure that whatever thing is hurting you we will resolve it together.</div></div></button>
+  </div>
+</section>
+
+<section>
+  <h2> US together 📸</h2>
+  <p class="sub"></p>
+  <div class="wall">
+    <div class="pol"><img src="images/car1.jpg" alt="Jyoti laughing in the car with me"><p>Look at my bangaram 🥹😂</p></div>
+    <div class="pol"><img src="images/car2.jpg" alt="Me making a duck face in the car"><p>Me with my pig mouth pose 😂</p></div>
+    <div class="pol"><img src="images/waterfall.jpg" alt="Us at the waterfall"><p>Abee its looking like we are some collegues who came for office trip 😂</p></div>
+    <div class="pol"><img src="images/smile.jpg" alt="Close selfie of us smiling"><p>Aa navvu kosam em chesina thappu ledhu 🥹</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sorry">
+    <h2>For My bangaram 💗</h2>
+    <p>I’m sorry, naa valla nuvu eppudu dissapoitment avthune untav kani nenu prathisari nuvu dissapoitment avvakunda chudali ani try chestha but sometimes naa valla thappulu jarguthunai nenu malli adhi repeat cheyanu ani cheppanu but atleast i will try to not to make it and not to hurt you.</p>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <h2>So... will you forgive me? 🥺</h2>
+  <div class="btns" id="btns">
+    <button class="yes" id="yes">YES 💖</button>
+    <button class="no" id="no">no</button>
+  </div>
+  <p class="taunt" id="taunt"></p>
+</section>
+
+<footer>To my bangaram chubby cutiee motu chotu cuteuuuu by yours ❤️</footer>
+
+<div id="finale">
+  <img src="images/smile.jpg" alt="Us">
+  <h2>Yayyy! 🎉</h2>
+  <p class="hand" style="font-size:1.4rem">Now pick up the call 😭❤️</p>
+  <div>
+    <a class="act" id="callBtn" href="#">📞 Call me</a>
+    <a class="act wa" id="waBtn" href="#">💬 WhatsApp me</a>
+  </div>
+</div>
+
+<script>
+// ✏️ CHANGE THIS to your number with country code, digits only (India = 91...)
+const MY_NUMBER = "9182055370";
+
+// floating hearts
+const hearts = document.getElementById('hearts');
+setInterval(() => {
+  const s = document.createElement('span');
+  s.textContent = ['💗','💖','💕','🧸','🌸'][Math.floor(Math.random()*5)];
+  s.style.left = Math.random()*100 + '%';
+  s.style.fontSize = (14 + Math.random()*20) + 'px';
+  s.style.animationDuration = (7 + Math.random()*6) + 's';
+  hearts.appendChild(s);
+  setTimeout(() => s.remove(), 14000);
+}, 900);
+
+// flip cards
+document.querySelectorAll('.flip').forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
+
+// running NO button
+const no = document.getElementById('no'), taunt = document.getElementById('taunt');
+const lines = ["Nice try 😏","Wrong button!","Are you sure? 🥺","I’ll cry, you know 😭","Too slow!","Just press YES na 🙈","The button is scared of you 😆"];
+let n = 0;
+function run(e){
+  if (e) e.preventDefault();
+  no.style.position = 'fixed';
+  const w = no.offsetWidth, h = no.offsetHeight;
+  no.style.left = Math.random()*(innerWidth - w - 20) + 10 + 'px';
+  no.style.top  = Math.random()*(innerHeight - h - 20) + 10 + 'px';
+  taunt.textContent = lines[n++ % lines.length];
+}
+no.addEventListener('mouseenter', run);
+no.addEventListener('touchstart', run, {passive:false});
+no.addEventListener('click', run);
+
+// YES → finale
+document.getElementById('yes').addEventListener('click', () => {
+  document.getElementById('finale').classList.add('show');
+  document.getElementById('callBtn').href = 'tel:+' + MY_NUMBER;
+  document.getElementById('waBtn').href = 'https://wa.me/' + MY_NUMBER + '?text=' + encodeURIComponent('Okay okay, I forgive you 🙄❤️');
+  const bits = ['🎉','💖','✨','🌸','💕','🧸','🎊'];
+  for (let i = 0; i < 70; i++) {
+    setTimeout(() => {
+      const c = document.createElement('span');
+      c.className = 'conf';
+      c.textContent = bits[Math.floor(Math.random()*bits.length)];
+      c.style.left = Math.random()*100 + 'vw';
+      c.style.fontSize = (18 + Math.random()*22) + 'px';
+      c.style.animationDuration = (2.5 + Math.random()*2.5) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5500);
+    }, i*60);
+  }
+});
+</script>
+</body>
+</html>
